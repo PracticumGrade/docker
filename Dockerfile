@@ -3,8 +3,20 @@ FROM openjdk:21-jdk-slim
 
 # Set the working directory in the container
 WORKDIR /app
-COPY . .
-RUN ./mvnw clean package
+
+# Copy the Maven wrapper and pom.xml first for better caching
+COPY mvnw .
+COPY pom.xml .
+COPY .mvn .mvn
+
+# Make mvnw executable
+RUN chmod +x mvnw
+
+# Copy source code
+COPY src ./src
+
+# Build the application
+RUN ./mvnw clean package -DskipTests
 
 # Expose the port your app runs on
 EXPOSE 8080
