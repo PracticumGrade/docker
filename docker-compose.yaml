@@ -1,11 +1,18 @@
+version: '3.8'
+
+# имена и описания контейнеров, которые должны быть развёрнуты
 services:
+  # описание контейнера db
   db:
     container_name: db
+    # образ, из которого должен быть запущен контейнер
     image: postgres:17.5
+    # переменные окружения
     environment:
       - POSTGRES_USER=practicum_user
       - POSTGRES_PASSWORD=mysecretpassword
       - POSTGRES_DB=practicum_db
+    # volume и связанная с ним директория в контейнере
     volumes:
       - db-data:/var/lib/postgresql/data
 
@@ -15,8 +22,6 @@ services:
       context: .
       dockerfile: Dockerfile
     image: app
-    ports:
-      - "8080:8080"
     environment:
       - POSTGRES_USER=practicum_user
       - POSTGRES_PASSWORD=mysecretpassword
