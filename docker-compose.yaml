@@ -7,6 +7,7 @@ services:
     container_name: db
     # образ, из которого должен быть запущен контейнер
     image: postgres:17.5
+    restart: always
     # переменные окружения
     environment:
       - POSTGRES_USER=practicum_user
@@ -22,6 +23,7 @@ services:
       context: .
       dockerfile: Dockerfile
     image: app
+    restart: on-failure
     environment:
       - POSTGRES_USER=practicum_user
       - POSTGRES_PASSWORD=mysecretpassword
